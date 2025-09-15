@@ -1,84 +1,238 @@
-/* Estilo general */
-body {
-  font-family: 'Poppins', sans-serif;
-  background: linear-gradient(135deg, #ff4d4d, #000);
-  margin: 0;
-  padding: 0;
-  color: #fff;
+/* ==========================
+   VARIABLES DE COLOR
+========================== */
+:root {
+  --color-bg: linear-gradient(135deg, #c92508, #684e18);
+  --color-primary: #ff4d4d;
+  --color-secondary: #ffe066;
+  --color-accent: #ff6600;
+  --color-light: #fff;
+  --color-dark: #222;
 }
 
-/* Encabezados */
-h1 {
+/* ==========================
+   RESET & BASE
+========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--color-bg);
+  color: var(--color-light);
+  line-height: 1.6;
+}
+
+/* ==========================
+   NAVBAR
+========================== */
+header {
+  background: rgba(0,0,0,0.7);
+  padding: 15px 30px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav h1 {
+  font-size: 1.8rem;
+  color: var(--color-secondary);
+  font-weight: 800;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: var(--color-light);
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+nav ul li a:hover {
+  color: var(--color-secondary);
+}
+
+/* ==========================
+   SECCIONES
+========================== */
+section {
+  padding: 60px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
   text-align: center;
-  font-size: 3rem;
-  color: #fff;
-  margin: 20px 0;
-  text-shadow: 2px 2px 5px rgba(0,0,0,0.4);
-  font-weight: bold;
 }
 
 h2 {
-  text-align: center;
-  color: #ffe066;
-  margin: 30px 0 15px 0;
   font-size: 2rem;
-  border-bottom: 3px solid #fff;
+  color: var(--color-secondary);
+  margin-bottom: 20px;
+  position: relative;
   display: inline-block;
-  padding-bottom: 5px;
 }
 
-/* Párrafos */
+h2::after {
+  content: "";
+  display: block;
+  width: 50%;
+  height: 3px;
+  background: var(--color-accent);
+  margin: 8px auto 0;
+  border-radius: 2px;
+}
+
+/* ==========================
+   TEXTO & LISTAS
+========================== */
 p {
-  max-width: 600px;
-  margin: 10px auto;
-  text-align: center;
-  font-size: 18px;
-  line-height: 1.8;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
 }
 
-/* Lista de hobbies */
 ul {
   list-style: none;
-  padding: 0;
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 ul li {
-  background: rgba(255,255,255,0.2);
-  display: inline-block;
-  margin: 8px;
-  padding: 10px 15px;
+  background: rgba(255,255,255,0.1);
+  padding: 10px 20px;
   border-radius: 20px;
   font-weight: bold;
+  transition: background 0.3s;
 }
 
-/* Imagen */
+ul li:hover {
+  background: var(--color-accent);
+}
+
+/* ==========================
+   IMAGEN
+========================== */
 img {
   display: block;
   margin: 20px auto;
+  max-width: 250px;
   border-radius: 15px;
-  border: 4px solid #fff;
-  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+  border: 4px solid var(--color-light);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.4);
 }
 
-/* Enlace */
-a {
-  display: block;
-  text-align: center;
-  margin: 20px auto;
-  font-weight: bold;
-  font-size: 20px;
-  color: #fff;
-  background: #ff6600;
-  padding: 10px 20px;
-  border-radius: 25px;
+/* ==========================
+   BOTONES & LINKS
+========================== */
+a, button {
+  display: inline-block;
   text-decoration: none;
-  width: fit-content;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+a {
+  background: var(--color-accent);
+  color: var(--color-light);
 }
 
 a:hover {
-  background: #ffcc00;
-  color: #000;
+  background: var(--color-secondary);
+  color: var(--color-dark);
 }
 
-/* Formu*
+button {
+  width: 100%;
+  background: var(--color-secondary);
+  color: var(--color-dark);
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--color-accent);
+  color: var(--color-light);
+}
+
+/* ==========================
+   FORMULARIO
+========================== */
+form {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 20px;
+  background: rgba(0,0,0,0.6);
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+  text-align: left;
+}
+
+label {
+  display: block;
+  margin: 10px 0 5px;
+  font-weight: bold;
+  color: var(--color-secondary);
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+footer {
+  background: rgba(0,0,0,0.9);
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+footer a {
+  color: var(--color-secondary);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  img {
+    max-width: 180px;
+  }
+
+  section {
+    padding: 40px 15px;
+  }
+}
